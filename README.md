@@ -39,6 +39,17 @@ A simple website that works on phones and computers. No login, no online payment
 - `index.html` and `info.html`: replace the text in `[brackets]` (your story, delivery times, returns).
 - Review screenshots: put them in `images/reviews/` and follow the note in `product.html` and `mist.html`.
 
+## French / English
+
+The site is in French and English, with a **FR | EN** switch in the header. Visitors whose phone is in English see English; everyone else sees French. Their choice is remembered.
+
+- English page text: in the `.html` files.
+- French page text: in `js/i18n.js`, in the part called `PAGE_FR`.
+- French product names and descriptions: in `js/products.js`, in each product's `fr: { ... }`.
+- To send people to one language, add `?lang=fr` or `?lang=en` to the link, e.g. `mist.html?id=mist-1&lang=fr`.
+
+Your Google Sheet always gets the English product name, whatever language the customer used.
+
 ## Step 3: Put it online with Vercel (no VS Code needed)
 
 1. On github.com: **New repository** → name it `enchantress-site` → **Create**.

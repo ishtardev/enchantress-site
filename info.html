@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Help — Enchantress</title>
+<title data-i18n="info.title">Help — Enchantress</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
@@ -18,51 +18,52 @@
 <body>
 <div id="site-header"></div>
 
-<!-- Replace every [ ... ] with your own text. -->
+<!-- Replace every [ ... ] with your own text. The French version of this page is in js/i18n.js (PAGE_FR). -->
 <main class="info-page">
-  <div class="sec-head" style="margin-bottom:10px"><p class="eyebrow">Help</p><h1 class="h2">Everything you <span class="script">need</span></h1></div>
+  <div class="sec-head" style="margin-bottom:10px"><p class="eyebrow" data-i18n="info.eyebrow">Help</p><h1 class="h2" data-i18n="info.h1">Everything you <span class="script">need</span></h1></div>
 
   <section id="about">
-    <h2>Our story</h2>
-    <p>[Your story: who you are, why you started Enchantress, and what makes your products special.]</p>
+    <h2 data-i18n="info.story">Our story</h2>
+    <p data-i18n="story.body">[Your story: who you are, why you started Enchantress, and what makes your products special.]</p>
   </section>
 
   <section id="delivery">
-    <h2>Delivery</h2>
-    <p>We deliver all over Morocco. After you order, we call you to confirm your order and address, then we send it.</p>
-    <ul><li>Delivery time: [X to X days]</li><li>Delivery price: [Free / X dh]</li><li>You pay cash to the delivery person when you receive your order.</li></ul>
+    <h2 data-i18n="foot.delivery">Delivery</h2>
+    <p data-i18n="info.deliveryP">We deliver all over Morocco. After you order, we call you to confirm your order and address, then we send it.</p>
+    <ul><li data-i18n="info.time">Delivery time: [X to X days]</li><li data-i18n="info.price">Delivery price: [Free / X dh]</li><li data-i18n="info.cash">You pay cash to the delivery person when you receive your order.</li></ul>
   </section>
 
   <section id="returns">
-    <h2>Returns</h2>
-    <p>[Your return policy: for example, what to do if a product arrives damaged and how many days customers have to contact you.]</p>
+    <h2 data-i18n="foot.returns">Returns</h2>
+    <p data-i18n="info.returnsP">[Your return policy: for example, what to do if a product arrives damaged and how many days customers have to contact you.]</p>
   </section>
 
   <section id="faq">
     <h2>FAQ</h2>
-    <details><summary>Do I need an account to order?</summary><div class="dbody">No. Just write your name, phone, city and address, and confirm.</div></details>
-    <details><summary>How do I pay?</summary><div class="dbody">Cash on delivery: you pay when you receive your order.</div></details>
-    <details><summary>Can I order on WhatsApp?</summary><div class="dbody">Yes, press any "Order on WhatsApp" button and send us your order.</div></details>
-    <details><summary>[Your question]</summary><div class="dbody">[Your answer]</div></details>
+    <details><summary data-i18n="info.q1">Do I need an account to order?</summary><div class="dbody" data-i18n="info.a1">No. Just write your name, phone, city and address, and confirm.</div></details>
+    <details><summary data-i18n="info.q2">How do I pay?</summary><div class="dbody" data-i18n="info.a2">Cash on delivery: you pay when you receive your order.</div></details>
+    <details><summary data-i18n="info.q3">Can I order on WhatsApp?</summary><div class="dbody" data-i18n="info.a3">Yes, press any "Order on WhatsApp" button and send us your order.</div></details>
+    <details><summary data-i18n="info.q4">[Your question]</summary><div class="dbody" data-i18n="info.a4">[Your answer]</div></details>
   </section>
 
   <section id="contact" style="border-bottom:0">
-    <h2>Contact us</h2>
-    <p>Send us a message on WhatsApp or by email, we answer as soon as possible.</p>
+    <h2 data-i18n="foot.contact">Contact us</h2>
+    <p data-i18n="info.contactP">Send us a message on WhatsApp or by email, we answer as soon as possible.</p>
     <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:10px">
-      <a class="btn btn-wa" id="wa" target="_blank" rel="noopener">WhatsApp us</a>
-      <a class="btn" id="mail">Email us</a>
+      <a class="btn btn-wa" id="wa" target="_blank" rel="noopener" data-i18n="info.waBtn">WhatsApp us</a>
+      <a class="btn" id="mail" data-i18n="info.mailBtn">Email us</a>
     </div>
   </section>
 </main>
 
 <div id="site-footer"></div>
 
+<script src="js/i18n.js"></script>
 <script src="js/config.js"></script>
 <script src="js/products.js"></script>
 <script src="js/site.js"></script>
 <script>
-  document.getElementById("wa").href = "https://wa.me/" + SITE.WHATSAPP;
+  document.getElementById("wa").href = "https://wa.me/" + SITE.WHATSAPP + "?text=" + encodeURIComponent(t("wa.hello"));
   document.getElementById("mail").href = "mailto:" + SITE.EMAIL;
 </script>
 </body>

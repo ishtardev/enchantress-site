@@ -13,10 +13,10 @@
 
 <main>
   <div class="wrap">
-    <p class="crumb"><a href="index.html">Home</a> &nbsp;/&nbsp; <a id="crumb-cat" href="shop.html"></a> &nbsp;/&nbsp; <span id="crumb-name" style="color:var(--ink)"></span></p>
+    <p class="crumb"><a href="index.html" data-i18n="nav.home">Home</a> &nbsp;/&nbsp; <a id="crumb-cat" href="shop.html"></a> &nbsp;/&nbsp; <span id="crumb-name" style="color:var(--ink)"></span></p>
     <section class="pdp">
       <div class="gallery">
-        <div class="main-ph" id="main-ph"><span>Main photo</span></div>
+        <div class="main-ph" id="main-ph"></div>
         <div class="thumbs" id="thumbs"></div>
       </div>
       <div class="info">
@@ -24,18 +24,18 @@
         <h1 id="p-name"></h1>
         <div class="price-row"><span class="now" id="p-price"></span><s id="p-old"></s><span class="size" id="p-size"></span></div>
         <p class="desc" id="p-short"></p>
-        <p class="offers-label" id="offers-label">Choose your offer</p>
+        <p class="offers-label" id="offers-label" data-i18n="offer.choose">Choose your offer</p>
         <div class="offers" id="offers"></div>
         <div class="buy-row">
-          <button class="btn btn-fill btn-lg" id="buy">Buy now · pay on delivery</button>
-          <button class="btn btn-lg" id="add">Add to bag</button>
+          <button class="btn btn-fill btn-lg" id="buy" data-i18n="buy.cod">Buy now · pay on delivery</button>
+          <button class="btn btn-lg" id="add" data-i18n="card.add">Add to bag</button>
         </div>
         <a class="btn btn-wa" id="wa" target="_blank" rel="noopener"></a>
-        <div class="mini-trust"><span>Pay on delivery</span><span>Delivery all over Morocco</span><span>Crafted with care</span></div>
+        <div class="mini-trust"><span data-i18n="trust.cod">Pay on delivery</span><span data-i18n="trust.delivery">Delivery all over Morocco</span><span data-i18n="trust.care">Crafted with care</span></div>
         <div>
-          <details id="notes-box" open><summary>The scent</summary><div class="dbody notes" id="notes"></div></details>
-          <details id="howto-box"><summary>How to use</summary><div class="dbody" id="howto"></div></details>
-          <details><summary>Delivery &amp; payment</summary><div class="dbody">We deliver all over Morocco and you pay cash when you receive your order. After you order, we call you to confirm before sending it.</div></details>
+          <details id="notes-box" open><summary data-i18n="p.scent">The scent</summary><div class="dbody notes" id="notes"></div></details>
+          <details id="howto-box"><summary data-i18n="p.howto">How to use</summary><div class="dbody" id="howto"></div></details>
+          <details><summary data-i18n="p.delivery">Delivery &amp; payment</summary><div class="dbody" data-i18n="p.deliveryBody">We deliver all over Morocco and you pay cash when you receive your order. After you order, we call you to confirm before sending it.</div></details>
         </div>
       </div>
     </section>
@@ -44,50 +44,52 @@
   <section class="love" id="love">
     <img class="deco" src="images/flower-blossom.webp" alt="" style="right:-70px;top:-70px;width:240px">
     <div class="wrap">
-      <h2 class="h2 center">Why you'll <span class="script">love it</span></h2>
+      <h2 class="h2 center" data-i18n="love.title">Why you'll <span class="script">love it</span></h2>
       <div class="love-grid">
-        <div><span class="n">01</span><h3>For body &amp; hair</h3><p>One spray does both: your skin and your hair smell good all day.</p></div>
-        <div><span class="n">02</span><h3>A soft veil of scent</h3><p>Lighter than perfume, perfect to wear every day and refresh anytime.</p></div>
-        <div><span class="n">03</span><h3>Fits in your bag</h3><p>Take it everywhere, for a little touch of enchantment on the go.</p></div>
+        <div><span class="n">01</span><h3 data-i18n="love.1h">For body &amp; hair</h3><p data-i18n="love.1p">One spray does both: your skin and your hair smell good all day.</p></div>
+        <div><span class="n">02</span><h3 data-i18n="love.2h">A soft veil of scent</h3><p data-i18n="love.2p">Lighter than perfume, perfect to wear every day and refresh anytime.</p></div>
+        <div><span class="n">03</span><h3 data-i18n="love.3h">Fits in your bag</h3><p data-i18n="love.3p">Take it everywhere, for a little touch of enchantment on the go.</p></div>
       </div>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
-      <h2 class="h2 center">They <span class="script">love it</span></h2>
+      <h2 class="h2 center" data-i18n="reviews.title">They <span class="script">love it</span></h2>
       <!-- Put review screenshots in images/reviews/ and replace these 3 boxes with <img src="images/reviews/1.jpg" alt="Customer review"> -->
-      <div class="reviews"><div>Customer review</div><div>Customer review</div><div>Customer review</div></div>
+      <div class="reviews"><div data-i18n="review.ph">Customer review</div><div data-i18n="review.ph">Customer review</div><div data-i18n="review.ph">Customer review</div></div>
     </div>
   </section>
 </main>
 
 <div id="site-footer"></div>
 
+<script src="js/i18n.js"></script>
 <script src="js/config.js"></script>
 <script src="js/products.js"></script>
 <script src="js/site.js"></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
-  const { byId, money, img, esc, waLink, add, C } = ENCH;
+  const { byId, money, img, esc, waLink, add, tr, cinfo } = ENCH;
   const id = new URLSearchParams(location.search).get("id");
   const p = byId(id) || PRODUCTS[0];
-  const cat = C[p.cat] || { label: "", plural: "" };
-  document.title = p.name + " — Enchantress";
+  const cat = cinfo(p.cat);
+  const name = tr(p, "name"), size = tr(p, "size");
+  document.title = name + " — Enchantress";
   const set = (i, v) => { document.getElementById(i).textContent = v; };
-  set("p-cat", cat.label); set("p-name", p.name); set("crumb-name", p.name); set("crumb-cat", cat.plural);
+  set("p-cat", cat.label); set("p-name", name); set("crumb-name", name); set("crumb-cat", cat.plural);
   document.getElementById("crumb-cat").href = "shop.html?cat=" + p.cat;
-  set("p-price", money(p.price)); set("p-old", p.oldPrice > 0 ? p.oldPrice + " dh" : ""); set("p-size", p.size ? "· " + p.size : ""); set("p-short", p.short || "");
+  set("p-price", money(p.price)); set("p-old", p.oldPrice > 0 ? p.oldPrice + " dh" : ""); set("p-size", size ? "· " + size : ""); set("p-short", tr(p, "short") || "");
 
   // gallery
   const main = document.getElementById("main-ph"), thumbs = document.getElementById("thumbs");
   const pics = (p.images || []).map((f, i) => img(p, i));
   const disc = p.oldPrice > p.price && p.price > 0 ? '<span class="disc">-' + Math.round((1 - p.price / p.oldPrice) * 100) + '%</span>' : "";
   function showPic(i) {
-    main.innerHTML = (pics[i] ? '<img src="' + esc(pics[i]) + '" alt="' + esc(p.name) + '">' : "<span>Main photo</span>") + disc;
+    main.innerHTML = (pics[i] ? '<img src="' + esc(pics[i]) + '" alt="' + esc(name) + '">' : "<span>" + t("photo.main") + "</span>") + disc;
     thumbs.querySelectorAll("button").forEach((b, j) => b.classList.toggle("on", j === i));
   }
-  thumbs.innerHTML = pics.length > 1 ? pics.map((s, i) => '<button aria-label="Photo ' + (i + 1) + '"><img src="' + esc(s) + '" alt=""></button>').join("") : "";
+  thumbs.innerHTML = pics.length > 1 ? pics.map((s, i) => '<button aria-label="' + t("photo.n", { n: i + 1 }) + '"><img src="' + esc(s) + '" alt=""></button>').join("") : "";
   thumbs.querySelectorAll("button").forEach((b, i) => b.addEventListener("click", () => showPic(i)));
   showPic(0);
 
@@ -98,9 +100,9 @@ document.addEventListener("DOMContentLoaded", () => {
   if (bundles.length < 2) { box.style.display = "none"; document.getElementById("offers-label").style.display = "none"; }
   function paintOffers() {
     box.innerHTML = bundles.map((b, i) => {
-      const save = p.price > 0 && b.price > 0 && b.qty > 1 ? "Save " + (p.price * b.qty - b.price) + " dh" : (b.qty > 1 ? "Save [X] dh" : "&nbsp;");
-      return '<button class="offer' + (i === sel ? " on" : "") + '" data-i="' + i + '">' + (b.tag ? '<span class="otag">' + esc(b.tag) + "</span>" : "") +
-        "<b>" + b.qty + " " + (b.qty > 1 ? "pieces" : "piece") + '</b><span class="op">' + money(b.price) + "</span><small>" + save + "</small></button>";
+      const save = p.price > 0 && b.price > 0 && b.qty > 1 ? t("save", { n: p.price * b.qty - b.price }) : (b.qty > 1 ? t("save.ph") : "&nbsp;");
+      return '<button class="offer' + (i === sel ? " on" : "") + '" data-i="' + i + '">' + (b.tag ? '<span class="otag">' + esc(t(b.tag)) + "</span>" : "") +
+        "<b>" + b.qty + " " + t(b.qty > 1 ? "pieces" : "piece") + '</b><span class="op">' + money(b.price) + "</span><small>" + save + "</small></button>";
     }).join("");
     box.querySelectorAll(".offer").forEach(o => o.addEventListener("click", () => { sel = +o.dataset.i; paintOffers(); }));
   }
@@ -108,20 +110,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.getElementById("buy").addEventListener("click", () => {
     const b = bundles[sel];
-    openOrder([{ id: p.id, name: p.name, qty: b.qty, price: b.price || (p.price * b.qty) }], "website");
+    openOrder([{ id: p.id, name: name, qty: b.qty, price: b.price || (p.price * b.qty) }], "website");
   });
   document.getElementById("add").addEventListener("click", () => add(p.id, bundles[sel].qty));
   const wa = document.getElementById("wa");
-  wa.innerHTML = ICON.wa + "Order on WhatsApp";
-  wa.href = waLink("Hello! I'd like to order " + p.name + ".");
+  wa.innerHTML = ICON.wa + t("wa.order");
+  wa.href = waLink(t("wa.product", { name: name }));
 
   // scent notes (hidden for products without notes)
-  if (p.notes) {
-    document.getElementById("notes").innerHTML = ["top", "heart", "base"].map(k => "<span><b>" + k[0].toUpperCase() + k.slice(1) + "</b>" + esc(p.notes[k] || "") + "</span>").join("");
+  const notes = tr(p, "notes");
+  if (notes) {
+    document.getElementById("notes").innerHTML = ["top", "heart", "base"].map(k => "<span><b>" + t("note." + k) + "</b>" + esc(notes[k] || "") + "</span>").join("");
   } else document.getElementById("notes-box").remove();
 
   // how to use: write "howTo" in products.js, mists get a default text
-  const how = p.howTo || (p.cat === "mist" ? "Shake gently, then spray from about 20 cm onto your body and hair. Reapply whenever you want a fresh touch." : "");
+  const how = tr(p, "howTo") || (p.cat === "mist" ? t("howto.mist") : "");
   if (how) document.getElementById("howto").textContent = how; else document.getElementById("howto-box").remove();
   // the "Why you'll love it" points are written for mists
   if (p.cat !== "mist") document.getElementById("love").remove();

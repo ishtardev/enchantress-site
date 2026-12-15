@@ -19,5 +19,6 @@ window.SITE = {
   TIKTOK: "https://tiktok.com/",
 
   // Delivery text shown in the cart and order form.
-  DELIVERY_TEXT: "Free"
+  DELIVERY_TEXT: "Free",
+  DELIVERY_TEXT_FR: "Gratuite"
 };

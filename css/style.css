@@ -37,7 +37,14 @@ html{-webkit-tap-highlight-color:transparent}
 /* promo + header */
 .promo{background:var(--night);color:#f3dfe5;text-align:center;font-size:11px;letter-spacing:2px;padding:9px 12px;text-transform:uppercase}
 .header{position:sticky;top:0;z-index:50;background:var(--cream);border-bottom:1px solid var(--line);box-shadow:0 2px 18px rgba(122,40,72,.06)}
-.header-in{display:flex;align-items:center;justify-content:space-between;padding:14px 40px;max-width:1440px;margin:0 auto}
+.header-in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:14px 40px;max-width:1440px;margin:0 auto}
+.header-in>:first-child{justify-self:start}
+.header-in>:last-child{justify-self:end}
+.head-right{display:flex;align-items:center;gap:6px}
+/* FR / EN switch */
+.lang{display:inline-flex;align-items:center;border:1px solid var(--rose);border-radius:999px;padding:2px}
+.lang button{border:0;background:none;min-height:30px;padding:0 10px;border-radius:999px;font-size:11px;font-weight:500;letter-spacing:1.5px;color:var(--wine);cursor:pointer;transition:background .2s,color .2s}
+.lang button.on{background:var(--wine);color:var(--cream)}
 .logo{display:flex;align-items:center;gap:8px;color:var(--ink)}
 .logo span{font-family:var(--script);font-size:40px;line-height:1}
 .nav{display:flex;gap:40px}
@@ -293,6 +300,8 @@ details .dbody{padding:0 0 16px;font-size:14px;line-height:1.7;color:var(--text)
   .menu-btn{display:inline-flex}
   .logo svg{display:none}
   .logo span{font-size:32px}
+  .head-right{gap:2px}
+  .lang button{min-height:28px;padding:0 8px;font-size:10px;letter-spacing:1px}
   .h2{font-size:38px}
   .hero{height:680px}
   .hero-circle{width:560px;height:560px;top:20px}

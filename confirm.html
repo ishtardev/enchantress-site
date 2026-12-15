@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Thank you — Enchantress</title>
+<title data-i18n="confirm.title">Thank you — Enchantress</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:wght@400;500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<header class="header"><div class="header-in" style="justify-content:center"><a href="index.html" class="logo"><span>Enchantress</span></a></div></header>
+<header class="header"><div class="header-in"><span></span><a href="index.html" class="logo"><span>Enchantress</span></a><span data-lang-switch></span></div></header>
 
 <main class="confirm">
   <img class="deco" src="images/flower-lily-red.webp" alt="" style="left:-60px;top:20px;width:230px;transform:rotate(150deg)">
@@ -18,32 +18,34 @@
   <img class="deco" src="images/flower-blossom.webp" alt="" style="right:-70px;top:40px;width:230px">
   <div class="confirm-in">
     <div class="check"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fdf3ec" stroke-width="2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-    <h1>Thank you<span id="nm"></span></h1>
-    <p style="margin:0;font-size:16px;line-height:1.7;color:var(--text)">Your order is received. We'll call you<span id="ph"></span> to confirm it before we send it.</p>
+    <h1><span data-i18n="confirm.thanks">Thank you</span><span id="nm"></span></h1>
+    <p style="margin:0;font-size:16px;line-height:1.7;color:var(--text)"><span data-i18n="confirm.p1">Your order is received. We'll call you</span><span id="ph"></span><span data-i18n="confirm.p2"> to confirm it before we send it.</span></p>
     <div class="order-box" id="box" hidden></div>
     <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:8px">
-      <a class="btn btn-fill" href="shop.html">Continue shopping</a>
-      <a class="btn btn-wa" id="wa" target="_blank" rel="noopener">Questions? WhatsApp us</a>
+      <a class="btn btn-fill" href="shop.html" data-i18n="cart.continue">Continue shopping</a>
+      <a class="btn btn-wa" id="wa" target="_blank" rel="noopener" data-i18n="confirm.wa">Questions? WhatsApp us</a>
     </div>
   </div>
 </main>
 
+<script src="js/i18n.js"></script>
 <script src="js/config.js"></script>
 <script>
-  const esc = t => String(t ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const m = n => n > 0 ? n + " dh" : "[Price] dh";
+  const esc = x => String(x ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const m = n => n > 0 ? n + " dh" : t("price.ph");
+  const deliv = (LANG === "fr" && SITE.DELIVERY_TEXT_FR) || SITE.DELIVERY_TEXT || t("free");
   let o = null; try { o = JSON.parse(sessionStorage.getItem("ench_last_order")); } catch (e) {}
-  document.getElementById("wa").href = "https://wa.me/" + SITE.WHATSAPP + "?text=" + encodeURIComponent("Hello! About my order " + (o ? o.orderId : ""));
+  document.getElementById("wa").href = "https://wa.me/" + SITE.WHATSAPP + "?text=" + encodeURIComponent(t("wa.about", { id: o ? o.orderId : "" }));
   if (o) {
     document.getElementById("nm").innerHTML = ', <span class="script">' + esc(o.name.split(" ")[0]) + "</span>";
-    document.getElementById("ph").innerHTML = ' on <b style="font-weight:500;color:var(--ink)">' + esc(o.phone) + "</b>";
+    document.getElementById("ph").innerHTML = t("confirm.on") + '<b style="font-weight:500;color:var(--ink)">' + esc(o.phone) + "</b>";
     const box = document.getElementById("box"); box.hidden = false;
     box.innerHTML =
-      '<div class="row" style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--label)"><span>Order ' + esc(o.orderId) + '</span><span>Cash on delivery</span></div>' +
+      '<div class="row" style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--label)"><span>' + esc(t("confirm.order", { id: o.orderId })) + "</span><span>" + t("confirm.cod") + "</span></div>" +
       o.items.map(i => '<div class="row" style="color:var(--ink)"><span>' + i.qty + " × " + esc(i.name) + '</span><span style="color:var(--wine)">' + m(i.price) + "</span></div>").join("") +
-      '<div class="row"><span>Delivery</span><span class="free">' + esc(SITE.DELIVERY_TEXT || "Free") + "</span></div>" +
-      '<div class="row total"><span>Total to pay on delivery</span><span>' + m(o.total) + "</span></div>" +
-      '<div style="padding-top:10px;border-top:1px solid var(--line2);color:var(--text);line-height:1.6"><span class="eyebrow" style="font-size:11px">Delivery address</span><br>' + esc(o.address) + ", " + esc(o.city) + "</div>";
+      '<div class="row"><span>' + t("cart.delivery") + '</span><span class="free">' + esc(deliv) + "</span></div>" +
+      '<div class="row total"><span>' + t("confirm.total") + "</span><span>" + m(o.total) + "</span></div>" +
+      '<div style="padding-top:10px;border-top:1px solid var(--line2);color:var(--text);line-height:1.6"><span class="eyebrow" style="font-size:11px">' + t("confirm.address") + "</span><br>" + esc(o.address) + ", " + esc(o.city) + "</div>";
   }
 </script>
 </body>
