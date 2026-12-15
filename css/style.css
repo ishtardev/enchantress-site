@@ -61,10 +61,10 @@ html{-webkit-tap-highlight-color:transparent}
 
 /* hero */
 /* the sides are cropped, but flowers may spill over the bottom into the next section */
-.hero{position:relative;z-index:2;height:720px;clip-path:inset(0 0 -260px 0)}
+.hero{position:relative;z-index:2;height:720px;overflow-x:clip;overflow-y:visible;clip-path:inset(0 0 -260px 0)}
 .hero-circle{position:absolute;left:50%;top:0;transform:translateX(-50%);width:900px;height:900px;border-radius:50%;background:var(--blush);opacity:.7;-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent 80%);mask-image:linear-gradient(to bottom,#000 55%,transparent 80%)}
-/* the collection's top flower may reach up behind the hero instead of being cut */
-#collection{overflow:visible;clip-path:inset(-260px 0 0 0)}
+/* the collection's flowers may reach up behind the hero and down over the leopard eyes instead of being cut */
+#collection{z-index:1;overflow-x:clip;overflow-y:visible;clip-path:inset(-260px 0 -260px 0)}
 .hero-copy{position:relative;z-index:4;max-width:520px;margin:0 auto;padding-top:120px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:22px}
 .hero h1{margin:0;font-family:var(--serif);font-weight:400;font-size:64px;line-height:1.05}
 .hero h1 .script{font-size:84px;line-height:1.2}
