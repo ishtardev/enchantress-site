@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enchantress — The art of seduction</title>
+<meta name="description" content="Body &amp; hair mists, body care and gift packs. Cash on delivery all over Morocco.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-source="website">
+<div id="site-header"></div>
+
+<main>
+  <section class="hero">
+    <div class="hero-circle"></div>
+    <div class="hero-copy">
+      <p class="eyebrow">Enchantress Atelier</p>
+      <h1>Unleash your<br><span class="script">inner wild</span></h1>
+      <p>Body &amp; hair mists, scrubs and gift sets to make you feel irresistible.</p>
+      <div class="hero-btns">
+        <a class="btn btn-fill" href="shop.html">Shop now</a>
+        <a class="btn" href="shop.html?cat=pack">Discover packs</a>
+      </div>
+    </div>
+    <img class="deco leo-l" src="images/leopard-roar.webp" alt="">
+    <img class="deco leo-r" src="images/leopard-back.webp" alt="">
+    <img class="deco f f1" src="images/flower-lily-red.webp" alt="">
+    <img class="deco f f2" src="images/flower-lily-soft.webp" alt="">
+    <img class="deco f f3" src="images/flower-blossom.webp" alt="">
+    <img class="deco f f4" src="images/flower-orchid-pink.webp" alt="">
+    <img class="deco f f5" src="images/flower-lily-red.webp" alt="">
+    <img class="deco f f6" src="images/flower-blossom.webp" alt="">
+    <img class="deco f f7" src="images/flower-orchid-white.webp" alt="">
+  </section>
+
+  <section class="section" id="collection">
+    <img class="deco" src="images/flower-lily-red.webp" alt="" style="left:-70px;top:-50px;width:240px;transform:rotate(150deg)">
+    <img class="deco keep-m" src="images/flower-orchid-white.webp" alt="" style="right:-50px;top:40px;width:170px;transform:rotate(25deg)">
+    <img class="deco" src="images/flower-blossom.webp" alt="" style="right:-80px;bottom:-80px;width:260px">
+    <img class="deco" src="images/flower-lily-soft.webp" alt="" style="left:-60px;bottom:-40px;width:220px;transform:rotate(30deg)">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">The collection</p>
+        <h2 class="h2">Find your <span class="script">spell</span></h2>
+        <div class="paw-line" aria-hidden="true"><span></span><svg width="14" height="14" viewBox="0 0 14 14" fill="#c98aa0"><ellipse cx="7" cy="8" rx="3.2" ry="2.6"/><circle cx="2.6" cy="4.6" r="1.3"/><circle cx="5.3" cy="2.4" r="1.3"/><circle cx="8.7" cy="2.4" r="1.3"/><circle cx="11.4" cy="4.6" r="1.3"/></svg><span></span></div>
+        <div class="pills" role="tablist">
+          <button class="pill on" data-filter="all">All</button>
+          <button class="pill" data-filter="mist">Body &amp; Hair Mists</button>
+          <button class="pill" data-filter="care">Body Care</button>
+          <button class="pill" data-filter="pack">Packs</button>
+        </div>
+      </div>
+      <div class="grid" id="featured"></div>
+      <div class="more"><a href="shop.html">View all products →</a></div>
+    </div>
+  </section>
+
+  <div class="eyes"><img src="images/leopard-eyes.webp" alt="Close-up of leopard eyes" loading="lazy"></div>
+  <div class="ritual-band"><p>Seduction is an art</p></div>
+
+  <section class="story">
+    <div class="arch-photo"><img src="images/leopard-paw.webp" alt="Leopard paw with a diamond bracelet" loading="lazy"></div>
+    <div class="story-copy">
+      <p class="eyebrow">Our story</p>
+      <h2 class="h2" style="font-size:48px">Made by hand,<br><span class="script" style="font-size:60px">made to enchant</span></h2>
+      <p class="body">[Your story: who you are, why you started Enchantress, and what makes your products special.]</p>
+      <a class="btn" href="info.html#about" style="align-self:flex-start">Read more</a>
+    </div>
+    <img class="deco tail" src="images/leopard-tail.webp" alt="" loading="lazy">
+  </section>
+
+  <section class="gift">
+    <div class="gift-copy">
+      <p class="eyebrow">Gift sets</p>
+      <h2 class="h2" style="font-size:48px">Gift a little <span class="script" style="font-size:64px">magic</span></h2>
+      <p class="body">Our packs come ready to give, wrapped with love for the enchantress in your life.</p>
+      <a class="btn btn-fill" href="shop.html?cat=pack">Discover packs</a>
+    </div>
+    <img class="deco bow" src="images/leopard-bow.webp" alt="" loading="lazy">
+  </section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="js/config.js"></script>
+<script src="js/products.js"></script>
+<script src="js/site.js"></script>
+<script>
+  // Homepage grid: up to 4 products (best sellers first), filtered by the pills.
+  const grid = document.getElementById("featured");
+  function show(cat) {
+    let list = PRODUCTS.filter(p => cat === "all" || p.cat === cat);
+    list = list.slice().sort((a, b) => (b.bestSeller ? 1 : 0) - (a.bestSeller ? 1 : 0)).slice(0, 4);
+    renderGrid(grid, list);
+  }
+  document.querySelectorAll("[data-filter]").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll("[data-filter]").forEach(x => x.classList.toggle("on", x === b));
+    show(b.dataset.filter);
+  }));
+  show("all");
+</script>
+</body>
+</html>

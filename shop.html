@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop — Enchantress</title>
+<meta name="description" content="Shop Enchantress body &amp; hair mists, body care and gift packs. Cash on delivery all over Morocco.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-source="website">
+<div id="site-header"></div>
+
+<main class="section" style="padding-top:0">
+  <img class="deco" src="images/flower-lily-red.webp" alt="" style="left:-60px;top:20px;width:220px;transform:rotate(150deg)">
+  <img class="deco" src="images/flower-blossom.webp" alt="" style="right:-60px;top:30px;width:200px">
+  <div class="wrap">
+    <div class="sec-head shop-head">
+      <p class="eyebrow">Shop</p>
+      <h1 id="title">All our <span class="script">treasures</span></h1>
+      <p class="count" id="count"></p>
+      <div class="pills">
+        <button class="pill" data-filter="all">All</button>
+        <button class="pill" data-filter="mist">Body &amp; Hair Mists</button>
+        <button class="pill" data-filter="care">Body Care</button>
+        <button class="pill" data-filter="pack">Packs</button>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="js/config.js"></script>
+<script src="js/products.js"></script>
+<script src="js/site.js"></script>
+<script>
+  const params = new URLSearchParams(location.search);
+  function show(cat) {
+    if (!CATEGORIES[cat]) cat = "all";
+    const list = PRODUCTS.filter(p => cat === "all" || p.cat === cat);
+    renderGrid(document.getElementById("grid"), list);
+    const t = cat === "all" ? ["All our", "treasures"] : CATEGORIES[cat].title;
+    document.getElementById("title").innerHTML = t[0] + ' <span class="script">' + t[1] + '</span>';
+    document.getElementById("count").textContent = list.length + (list.length === 1 ? " product" : " products");
+    document.querySelectorAll("[data-filter]").forEach(x => x.classList.toggle("on", x.dataset.filter === cat));
+    document.querySelectorAll(".nav a, .mobile-menu a").forEach(a => a.classList.toggle("active", a.href.endsWith("cat=" + cat)));
+    const url = cat === "all" ? "shop.html" : "shop.html?cat=" + cat;
+    history.replaceState(null, "", url);
+  }
+  document.querySelectorAll("[data-filter]").forEach(b => b.addEventListener("click", () => show(b.dataset.filter)));
+  document.addEventListener("DOMContentLoaded", () => show(params.get("cat") || "all"));
+</script>
+</body>
+</html>

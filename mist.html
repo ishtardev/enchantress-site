@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Body &amp; Hair Mist — Enchantress</title>
+<meta name="description" content="Order your Enchantress body &amp; hair mist. Cash on delivery all over Morocco.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<!--
+  AD LANDING PAGE. Link your ads to:  yoursite.com/mist.html
+  It shows the product "mist-1" from js/products.js.
+  For another product use:  yoursite.com/mist.html?id=mist-2
+  Orders from this page are marked "landing" in your Google Sheet.
+-->
+</head>
+<body data-source="landing">
+<div class="lp">
+  <div class="promo">Cash on delivery · All over Morocco</div>
+  <header class="header" style="position:relative">
+    <div class="header-in"><span style="width:44px"></span><a href="index.html" class="logo"><span>Enchantress</span></a><a class="icon-btn" id="wa-top" target="_blank" rel="noopener" aria-label="WhatsApp"></a></div>
+  </header>
+
+  <div class="lp-main"><div class="main-ph" id="main-ph"><span>Main photo</span></div></div>
+  <div class="thumbs lp-thumbs" id="thumbs" style="display:flex"></div>
+
+  <section class="lp-sec" style="padding-top:22px;display:flex;flex-direction:column;gap:10px">
+    <p class="eyebrow" style="font-size:11px;letter-spacing:3px" id="p-cat"></p>
+    <h1 id="p-name"></h1>
+    <div class="price-row"><span class="now" id="p-price" style="font-size:24px"></span><s id="p-old" style="font-size:16px"></s><span class="size" id="p-size"></span></div>
+    <p class="desc" id="p-short" style="font-size:15px;line-height:1.6"></p>
+    <p class="offers-label" id="offers-label" style="margin-top:4px">Choose your offer</p>
+    <div class="offers" id="offers"></div>
+  </section>
+
+  <div class="lp-sec" style="padding-top:14px;display:flex;flex-direction:column;gap:10px">
+    <button class="btn btn-fill btn-lg btn-block" data-buy>Buy now · pay on delivery</button>
+    <a class="btn btn-wa btn-block" id="wa" target="_blank" rel="noopener" style="min-height:52px"></a>
+  </div>
+
+  <div class="mini-trust" style="margin:20px 20px 0" data-reveal>
+    <span>Pay on<br>delivery</span><span>Delivery all<br>over Morocco</span><span>Crafted<br>with care</span>
+  </div>
+
+  <section data-reveal class="lp-sec" style="padding-top:40px;display:flex;flex-direction:column;gap:18px">
+    <h2 class="h2 center" style="font-size:30px">Why you'll <span class="script">love it</span></h2>
+    <div class="main-ph" style="border-radius:175px 175px 14px 14px;aspect-ratio:350/300" id="life-ph"><span>Product in use photo</span></div>
+    <div class="points">
+      <div><span class="num">1</span><p><b>For body &amp; hair.</b> One spray does both: your skin and your hair smell good all day.</p></div>
+      <div><span class="num">2</span><p><b>A soft veil of scent.</b> Lighter than perfume, perfect to wear every day and refresh anytime.</p></div>
+      <div><span class="num">3</span><p><b>Fits in your bag.</b> Take it everywhere, for a little touch of enchantment on the go.</p></div>
+    </div>
+  </section>
+
+  <section class="scent-card" id="scent" data-reveal>
+    <h2 class="h2 center" style="font-size:28px;color:var(--cream)">The <span class="script" style="color:var(--pink)">scent</span></h2>
+    <div class="r"><span class="k">Top notes</span><span class="v" id="n-top"></span></div>
+    <div class="r"><span class="k">Heart notes</span><span class="v" id="n-heart"></span></div>
+    <div class="r"><span class="k">Base notes</span><span class="v" id="n-base"></span></div>
+  </section>
+
+  <section data-reveal class="lp-sec" style="padding-top:40px;display:flex;flex-direction:column;gap:14px;text-align:center">
+    <h2 class="h2" style="font-size:30px">How to <span class="script">use</span></h2>
+    <p class="desc" style="font-size:15px">Shake gently, then spray from about 20 cm onto your body and hair. Reapply whenever you want a fresh touch.</p>
+  </section>
+
+  <section data-reveal class="lp-sec" style="padding-top:40px;display:flex;flex-direction:column;gap:14px">
+    <h2 class="h2 center" style="font-size:30px">They <span class="script">love it</span></h2>
+    <!-- Replace with <img src="images/reviews/1.jpg" alt="Customer review"> -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div class="main-ph" style="border-radius:14px;aspect-ratio:170/220;font-size:12px"><span>Customer review</span></div>
+      <div class="main-ph" style="border-radius:14px;aspect-ratio:170/220;font-size:12px"><span>Customer review</span></div>
+    </div>
+  </section>
+
+  <div style="margin-top:44px"><img src="images/leopard-eyes.webp" alt="Close-up of leopard eyes" style="width:100%;height:150px;object-fit:cover" loading="lazy"></div>
+  <div class="ritual-band" style="height:64px"><p style="font-size:32px">Seduction is an art</p></div>
+  <p class="center" style="margin:0;padding:22px 20px;font-size:12px;color:var(--muted)"><a href="index.html" style="color:var(--muted)">Visit our shop</a> · <a href="info.html#delivery" style="color:var(--muted)">Delivery</a> · <a href="info.html#returns" style="color:var(--muted)">Returns</a></p>
+
+  <div class="sticky-buy">
+    <div class="p"><b id="sticky-price"></b><small>Free delivery</small></div>
+    <button class="btn btn-fill btn-lg" data-buy>Buy now</button>
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/products.js"></script>
+<script src="js/site.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const { byId, money, img, esc, waLink, C } = ENCH;
+  const p = byId(new URLSearchParams(location.search).get("id")) || byId("mist-1") || PRODUCTS[0];
+  const set = (i, v) => { const e = document.getElementById(i); if (e) e.textContent = v; };
+  set("p-cat", (C[p.cat] || {}).label || ""); set("p-name", p.name); set("p-price", money(p.price));
+  set("p-old", p.oldPrice > 0 ? p.oldPrice + " dh" : ""); set("p-size", p.size ? "· " + p.size : ""); set("p-short", p.short || "");
+  document.title = p.name + " — Enchantress";
+
+  const pics = (p.images || []).map((f, i) => img(p, i));
+  const main = document.getElementById("main-ph"), thumbs = document.getElementById("thumbs");
+  const disc = p.oldPrice > p.price && p.price > 0 ? '<span class="disc" style="top:14px;left:14px;right:auto">-' + Math.round((1 - p.price / p.oldPrice) * 100) + "%</span>" : "";
+  function showPic(i) {
+    main.innerHTML = (pics[i] ? '<img src="' + esc(pics[i]) + '" alt="' + esc(p.name) + '">' : "<span>Main photo</span>") + disc;
+    thumbs.querySelectorAll("button").forEach((b, j) => b.classList.toggle("on", j === i));
+  }
+  thumbs.innerHTML = pics.length > 1 ? pics.map((s, i) => '<button aria-label="Photo ' + (i + 1) + '"><img src="' + esc(s) + '" alt=""></button>').join("") : "";
+  thumbs.querySelectorAll("button").forEach((b, i) => b.addEventListener("click", () => showPic(i)));
+  showPic(0);
+  if (pics[1]) document.getElementById("life-ph").innerHTML = '<img src="' + esc(pics[pics.length - 1]) + '" alt="">';
+
+  const bundles = p.bundles && p.bundles.length ? p.bundles : [{ qty: 1, price: p.price }];
+  let sel = bundles.findIndex(b => b.tag === "Most loved"); if (sel < 0) sel = 0;
+  const box = document.getElementById("offers");
+  if (bundles.length < 2) { box.style.display = "none"; document.getElementById("offers-label").style.display = "none"; }
+  function paint() {
+    box.innerHTML = bundles.map((b, i) => {
+      const save = p.price > 0 && b.price > 0 && b.qty > 1 ? "Save " + (p.price * b.qty - b.price) + " dh" : (b.qty > 1 ? "Save [X] dh" : "&nbsp;");
+      return '<button class="offer' + (i === sel ? " on" : "") + '" data-i="' + i + '">' + (b.tag ? '<span class="otag">' + esc(b.tag) + "</span>" : "") +
+        "<b>" + b.qty + " " + (b.qty > 1 ? "pieces" : "piece") + '</b><span class="op">' + money(b.price) + "</span><small>" + save + "</small></button>";
+    }).join("");
+    box.querySelectorAll(".offer").forEach(o => o.addEventListener("click", () => { sel = +o.dataset.i; paint(); }));
+    set("sticky-price", money(bundles[sel].price || p.price));
+  }
+  paint();
+  document.querySelectorAll("[data-buy]").forEach(b => b.addEventListener("click", () => {
+    const x = bundles[sel];
+    openOrder([{ id: p.id, name: p.name, qty: x.qty, price: x.price || p.price * x.qty }], "landing");
+  }));
+
+  const wa = document.getElementById("wa");
+  wa.innerHTML = ICON.wa + "Order on WhatsApp"; wa.href = waLink("Hello! I'd like to order " + p.name + ".");
+  const wt = document.getElementById("wa-top"); wt.innerHTML = ICON.wa; wt.href = wa.href;
+
+  if (p.notes) { set("n-top", p.notes.top); set("n-heart", p.notes.heart); set("n-base", p.notes.base); }
+  else document.getElementById("scent").remove();
+});
+</script>
+</body>
+</html>
