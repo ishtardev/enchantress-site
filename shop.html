@@ -47,6 +47,9 @@
     document.getElementById("title").innerHTML = ti[0] + ' <span class="script">' + ti[1] + '</span>';
     document.getElementById("count").textContent = list.length === 1 ? t("count.one") : t("count.many", { n: list.length });
     document.querySelectorAll("[data-filter]").forEach(x => x.classList.toggle("on", x.dataset.filter === cat));
+    // on phones, slide the pill row so the selected pill is visible
+    const pill = document.querySelector('[data-filter="' + cat + '"]');
+    if (pill) { const row = pill.parentElement, r = row.getBoundingClientRect(), p = pill.getBoundingClientRect(); row.scrollLeft += (p.left - r.left) - (row.clientWidth - p.width) / 2; }
     document.querySelectorAll(".nav a, .mobile-menu a").forEach(a => a.classList.toggle("active", a.href.endsWith("cat=" + cat)));
     const url = cat === "all" ? "shop.html" : "shop.html?cat=" + cat;
     history.replaceState(null, "", url);

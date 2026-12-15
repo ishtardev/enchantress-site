@@ -13,6 +13,12 @@ img{max-width:100%;display:block}
 a{color:var(--wine);text-decoration:none}
 a:hover{color:var(--wine-dark)}
 button{font-family:inherit}
+/* scrollbars in the brand colours (also inside the bag and order form) */
+html{scrollbar-color:var(--rose) var(--cream)}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--cream)}
+::-webkit-scrollbar-thumb{background:var(--rose);border-radius:999px;border:2px solid var(--cream)}
+::-webkit-scrollbar-thumb:hover{background:var(--wine)}
 /* no blue flash when tapping on phones; keyboard users still get a wine outline */
 html{-webkit-tap-highlight-color:transparent}
 :focus:not(:focus-visible){outline:none}
@@ -91,17 +97,23 @@ html{-webkit-tap-highlight-color:transparent}
 .pills{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:10px}
 .pill{border:1px solid var(--rose);background:transparent;color:var(--wine);font-size:12px;letter-spacing:2px;text-transform:uppercase;padding:12px 24px;border-radius:999px;cursor:pointer}
 .pill.on{background:var(--wine);border-color:var(--wine);color:var(--cream)}
-.grid{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:48px}
+/* flex instead of a fixed grid, so a row with fewer products is centred */
+.grid{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:28px;margin-top:48px}
+.grid>.card{width:calc((100% - 3 * 28px) / 4)}
 .card{position:relative;background:var(--card);border:1px solid var(--line2);border-radius:160px 160px 14px 14px;padding:12px 12px 22px;display:flex;flex-direction:column;gap:8px;box-shadow:0 6px 24px rgba(122,40,72,.07);transition:transform .25s,box-shadow .25s}
 .card:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(122,40,72,.12)}
 .card .ph{width:100%;aspect-ratio:5/6;border-radius:150px 150px 8px 8px;overflow:hidden;background:var(--slot);display:flex;align-items:center;justify-content:center;color:var(--label);font-size:13px}
 .card .ph img{width:100%;height:100%;object-fit:cover}
 .card .cat{margin:6px 0 0;text-align:center;font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--label)}
-.card h3{margin:0;text-align:center;font-family:var(--serif);font-weight:500;font-size:23px}
+/* name: max 2 lines with a fixed height, so prices and buttons line up across cards */
+.card h3{margin:0;text-align:center;font-family:var(--serif);font-weight:500;font-size:23px;line-height:1.15;min-height:2.3em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
 .card h3 a{color:var(--ink)}
+/* short scent line under the name, e.g. "Vanilla & White Musk" (empty lines keep their height) */
+.card .scent{margin:-2px 0 0;min-height:1.35em;text-align:center;font-family:var(--serif);font-style:italic;font-size:16px;line-height:1.35;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card .price{margin:0;text-align:center;font-size:15px;color:var(--text)}
 .card .price s{color:#8a7078;margin-left:6px;font-size:13px}
-.card .btn{align-self:center;margin-top:4px;min-height:44px;padding:0 24px}
+.card .btn{align-self:center;margin-top:auto;min-height:44px;padding:0 18px;letter-spacing:1.5px;white-space:nowrap;background:#4a1c35;border-color:#4a1c35;color:#fff}
+.card .btn:hover{background:var(--wine);border-color:var(--wine);color:#fff}
 .tag{position:absolute;top:26px;right:18px;z-index:1;background:var(--wine);color:var(--cream);font-size:10px;letter-spacing:2px;text-transform:uppercase;padding:6px 12px;border-radius:999px}
 .more{display:flex;justify-content:center;margin-top:44px}
 .more a{font-family:var(--serif);font-style:italic;font-size:22px;padding-bottom:4px;border-bottom:1px solid var(--wine)}
@@ -111,11 +123,23 @@ html{-webkit-tap-highlight-color:transparent}
 .ritual-band{height:96px;background:var(--night);display:flex;align-items:center;justify-content:center}
 .ritual-band p{margin:0;font-family:var(--script);font-size:46px;color:var(--pink)}
 
+/* thin deep-plum line with a paw, between the collection and the story */
+.divider{position:relative;display:flex;align-items:center;justify-content:center;gap:14px;padding:30px 24px}
+#collection{padding-bottom:56px}
+.divider span{width:140px;height:1px;background:rgba(74,28,53,.4)}
+.divider svg{fill:#4a1c35;opacity:.7}
+/* slim deep-plum bar with the italic quote */
+.quote-bar{background:#4a1c35;padding:22px 24px;text-align:center}
+.quote-bar p{margin:0;font-family:var(--serif);font-style:italic;font-weight:400;font-size:30px;letter-spacing:.5px;color:#f1d3c4}
+
 /* story */
 .story{position:relative;overflow:hidden;min-height:600px;display:flex;align-items:center;justify-content:center;gap:80px;padding:60px 120px}
 .arch-photo{position:relative;flex:none;width:400px;height:480px;overflow:hidden;border-radius:200px 200px 12px 12px;box-shadow:0 10px 34px rgba(122,40,72,.12);background:#e9e6e4}
-.arch-photo img{position:absolute;left:-20px;bottom:-110px;width:700px;max-width:none}
+.arch-photo{background:#faf3f0}
+/* warms the photo's cool grey studio background to ivory */
+.arch-photo img{position:absolute;left:-20px;bottom:-110px;width:700px;max-width:none;filter:sepia(.22) saturate(1.25) hue-rotate(-10deg) brightness(1.03)}
 .story-copy{width:420px;display:flex;flex-direction:column;gap:18px}
+.story-copy .btn{align-self:flex-start}
 .story-copy p.body{margin:0;font-size:16px;line-height:1.7;color:var(--text)}
 .story .tail{right:-20px;bottom:-86px;width:250px}
 
@@ -203,8 +227,9 @@ details .dbody{padding:0 0 16px;font-size:14px;line-height:1.7;color:var(--text)
 /* overlay, cart drawer, order sheet */
 .overlay{position:fixed;inset:0;background:rgba(43,26,32,.45);z-index:90;opacity:0;pointer-events:none;transition:opacity .25s}
 .overlay.on{opacity:1;pointer-events:auto}
-.drawer{position:fixed;top:0;right:0;bottom:0;width:440px;max-width:100%;background:var(--cream);z-index:100;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .3s ease;box-shadow:-10px 0 40px rgba(43,26,32,.25)}
-.drawer.on{transform:none}
+/* closed bag is hidden with no shadow, so nothing leaks onto the right edge of the page */
+.drawer{position:fixed;top:0;right:0;bottom:0;width:440px;max-width:100%;background:var(--cream);z-index:100;display:flex;flex-direction:column;transform:translateX(100%);visibility:hidden;transition:transform .3s ease,visibility 0s linear .3s,box-shadow .3s}
+.drawer.on{transform:none;visibility:visible;box-shadow:-10px 0 40px rgba(43,26,32,.25);transition:transform .3s ease,visibility 0s,box-shadow .3s}
 .drawer-head{display:flex;align-items:center;justify-content:space-between;padding:20px 24px 16px;border-bottom:1px solid var(--line)}
 .drawer-head h2{margin:0;font-family:var(--serif);font-weight:500;font-size:30px}
 .drawer-head h2 small{font-family:var(--sans);font-size:15px;color:var(--label)}
@@ -307,32 +332,52 @@ details .dbody{padding:0 0 16px;font-size:14px;line-height:1.7;color:var(--text)
   .head-right{gap:2px}
   .lang button{min-height:28px;padding:0 8px;font-size:10px;letter-spacing:1px}
   .h2{font-size:38px}
-  .hero{height:680px}
-  .hero-circle{width:560px;height:560px;top:20px}
-  .hero-copy{padding:44px 24px 0;gap:14px}
-  .hero h1{font-size:46px}
-  .hero h1 .script{font-size:62px}
-  .hero p{font-size:15px;max-width:300px}
-  .hero .leo-l{left:-46px;height:300px}
-  .hero .leo-r{right:-34px;height:285px}
-  .f1{left:-30px;bottom:120px;width:100px}
-  .f2{left:70px;bottom:-30px;width:140px}
-  .f3{left:-36px;bottom:-36px;width:150px}
-  .f4{right:-10px;bottom:130px;width:100px}
-  .f5{right:90px;bottom:10px;width:115px}
-  .f6{right:-40px;bottom:-30px;width:160px}
-  .f7{display:none}
+  /* phone hero: one big blush arch from the headline down behind the leopards; leopards and flowers sit below the text */
+  .hero{--leo:min(84vw,400px);--plum:#4a1c35;height:auto;padding-bottom:calc(var(--leo) - 54px)}
+  .hero-circle{top:14px;bottom:0;width:min(calc(100% - 24px),560px);height:auto;border-radius:999px 999px 0 0;background:#f7e7eb;opacity:1;-webkit-mask-image:linear-gradient(to bottom,#000 78%,transparent 100%);mask-image:linear-gradient(to bottom,#000 78%,transparent 100%)}
+  .hero-copy{width:calc(100% - 28px);max-width:370px;margin:0 auto;padding:68px 20px 18px;gap:12px}
+  .hero .eyebrow{color:var(--plum)}
+  .hero h1{font-size:44px;color:var(--plum)}
+  .hero h1 .script{font-size:58px;color:var(--wine)}
+  .hero p{font-size:14px;max-width:290px;color:var(--plum)}
+  .hero-btns{width:85%;max-width:280px;flex-direction:column;flex-wrap:nowrap;gap:10px}
+  .hero-btns .btn{width:100%;min-height:48px;padding:0 16px;font-size:11px;letter-spacing:1.8px}
+  .hero-btns .btn-fill{background:var(--plum);border-color:var(--plum);color:#fff}
+  .hero-btns .btn-fill:hover{background:var(--wine);border-color:var(--wine)}
+  .hero-btns .btn:not(.btn-fill){border:1px solid var(--plum);color:var(--plum)}
+  .hero-btns .btn:not(.btn-fill):hover{background:var(--plum);color:#fff}
+  /* leopards reach down behind the flowers and fade out there, so no straight edge shows */
+  .hero .leo-l,.hero .leo-r{bottom:-64px;-webkit-mask-composite:source-in;mask-composite:intersect}
+  .hero .leo-l{-webkit-mask-image:linear-gradient(to bottom,#000 58%,transparent 88%),linear-gradient(to right,transparent,#000 16%);mask-image:linear-gradient(to bottom,#000 58%,transparent 88%),linear-gradient(to right,transparent,#000 16%)}
+  .hero .leo-r{-webkit-mask-image:linear-gradient(to bottom,#000 58%,transparent 88%),linear-gradient(to left,transparent,#000 16%);mask-image:linear-gradient(to bottom,#000 58%,transparent 88%),linear-gradient(to left,transparent,#000 16%)}
+  /* more room between the hero flowers and "The collection" */
+  #collection{padding-top:104px}
+  /* leopards and flowers are placed from the centre, so they stay together under the panel on any phone */
+  .hero .leo-l{left:auto;right:calc(50% - 22px);height:var(--leo)}
+  .hero .leo-r{right:auto;left:calc(50% + 6px);height:calc(var(--leo) * .96)}
+  /* flowers mirrored left / right, one lily in the middle */
+  .f1{left:auto;right:calc(50% + 105px);bottom:102px;width:105px;transform:rotate(-12deg)}
+  .f4{right:auto;left:calc(50% + 105px);bottom:102px;width:105px;transform:rotate(12deg)}
+  .f3{left:auto;right:calc(50% + 30px);bottom:-52px;width:170px}
+  .f6{right:auto;left:calc(50% + 30px);bottom:-52px;width:170px}
+  .f5{right:auto;left:calc(50% - 62px);bottom:22px;width:124px;transform:rotate(-8deg)}
+  .f7{display:block;right:auto;left:calc(50% - 46px);bottom:-42px;width:92px}
+  .f2{display:none}
   .section{padding:52px 0 48px}
   .section>.deco,.love>.deco{display:none}
-  .section>.deco.keep-m{display:block;width:100px!important;right:-36px!important;top:10px!important}
-  .pills{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;margin:20px -16px 0;padding:0 16px;scrollbar-width:none;-ms-overflow-style:none}
+  .pills{align-self:stretch;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;margin:20px -16px 0;padding:0 16px;scrollbar-width:none;-ms-overflow-style:none}
   .pills::-webkit-scrollbar{display:none}
-  .pill{flex:none;padding:11px 16px;font-size:11px;letter-spacing:1.5px}
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px}
+  .pill{flex:none;white-space:nowrap;padding:11px 16px;font-size:11px;letter-spacing:1.5px}
+  .grid{gap:12px;margin-top:24px}
+  .grid>.card{width:calc((100% - 12px) / 2)}
   .card{border-radius:90px 90px 12px 12px;padding:8px 8px 16px;gap:6px}
-  .card .ph{border-radius:84px 84px 6px 6px}
+  .card .ph{border-radius:84px 84px 6px 6px;aspect-ratio:1/1}
   .card h3{font-size:19px}
-  .card .btn{min-height:40px;padding:0 16px;font-size:11px;letter-spacing:1.5px}
+  .card .scent{font-size:14px}
+  .card .price{margin-bottom:6px}
+  .card .btn{align-self:stretch;min-height:40px;padding:0 6px;font-size:10.5px;letter-spacing:1px;white-space:nowrap}
+  /* category label: room for 2 lines so cards stay aligned (e.g. "Brume corps & cheveux") */
+  .card .cat{min-height:2.7em;font-size:10px;letter-spacing:1.8px;line-height:1.35;display:flex;align-items:center;justify-content:center}
   .tag{top:16px;right:8px;font-size:9px;padding:5px 9px}
   .eyes img{height:150px}
   .ritual-band{height:64px}
@@ -341,10 +386,18 @@ details .dbody{padding:0 0 16px;font-size:14px;line-height:1.7;color:var(--text)
   .arch-photo{width:280px;height:330px;border-radius:140px 140px 12px 12px}
   .arch-photo img{left:-14px;bottom:-76px;width:490px}
   .story-copy{width:auto;align-items:center}
-  .story .tail{right:-36px;bottom:-40px;width:80px}
-  .gift{min-height:560px}
-  .gift-copy{padding:48px 24px 0;align-items:center;text-align:center}
-  .gift .bow{left:0;right:auto;bottom:-20px;width:100%;-webkit-mask-image:none;mask-image:none}
+  .story-copy .btn{align-self:center}
+  .story .tail{display:none}
+  .divider{padding:24px}
+  #collection{padding-bottom:40px}
+  .more{margin-top:32px}
+  .divider span{width:90px}
+  .quote-bar{padding:16px 20px}
+  .quote-bar p{font-size:23px}
+  /* gift: text in the clean blush area, the bow photo below it with its top loop tucked behind the button */
+  .gift{min-height:0}
+  .gift-copy{padding:56px 24px 0;align-items:center;text-align:center}
+  .gift .bow{position:relative;display:block;left:auto;right:auto;bottom:auto;width:100%;margin-top:-40px;z-index:1;-webkit-mask-image:none;mask-image:none}
   .trust{grid-template-columns:1fr}
   .trust div{padding:14px 0;font-size:11px}
   .trust div+div{border-left:0;border-top:1px solid #5a2a3e}
@@ -369,5 +422,11 @@ details .dbody{padding:0 0 16px;font-size:14px;line-height:1.7;color:var(--text)
   .confirm h1{font-size:36px}
   .confirm h1 .script{font-size:46px}
   .confirm .deco{width:130px}
+}
+/* small phones: a slimmer FR / EN pill so it doesn't crowd the bag */
+@media (max-width:400px){
+  .head-right{gap:0}
+  .lang{padding:1px}
+  .lang button{min-height:24px;padding:0 6px;font-size:9.5px;letter-spacing:.6px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}.reveal-grid .card{opacity:1}}

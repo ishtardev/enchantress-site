@@ -104,6 +104,7 @@
       <a class="ph" href="product.html?id=${esc(p.id)}" aria-label="${esc(tr(p, "name"))}">${photo(p)}</a>
       <p class="cat">${esc(cinfo(p.cat).label)}</p>
       <h3><a href="product.html?id=${esc(p.id)}">${esc(tr(p, "name"))}</a></h3>
+      <p class="scent">${esc(tr(p, "scent") || "")}</p>
       <p class="price">${money(p.price)}${p.oldPrice > 0 ? `<s>${p.oldPrice} dh</s>` : ""}</p>
       <button class="btn" data-add="${esc(p.id)}">${t("card.add")}</button>
     </article>`;
@@ -255,7 +256,7 @@
   }
 
   /* ---------- scroll reveal: sections fade up as they come into view ---------- */
-  const REVEAL = ".sec-head:not(.shop-head), .arch-photo, .story-copy, .gift-copy, .love .h2, .love-grid, .section .h2.center, .reviews, .eyes, .ritual-band p, .info-page section, [data-reveal]";
+  const REVEAL = ".sec-head:not(.shop-head), .arch-photo, .story-copy, .gift-copy, .love .h2, .love-grid, .section .h2.center, .reviews, .eyes, .ritual-band p, .quote-bar p,.info-page section, [data-reveal]";
   function reveal() {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const els = $$(REVEAL), grids = $$(".grid");

@@ -7,7 +7,9 @@
      names here, e.g. ["mist-1.jpg", "mist-1-b.jpg"]. The first
      one is the main photo.
    - bundles: the 1 / 2 / 3 offers on the product page.
-   - fr: the French texts (name, short, size, notes, howTo).
+   - scent: one short line shown under the name on the product cards,
+     e.g. "Vanilla & White Musk" (leave it out for no line).
+   - fr: the French texts (name, scent, short, size, notes, howTo).
      Anything you leave out of "fr" is shown in English.
    - To remove a product, delete its { ... } block.
    - To add one, copy a block and give it a new unique id.
@@ -17,6 +19,7 @@ window.PRODUCTS = [
     id: "mist-1",
     cat: "mist",
     name: "[Mist name 1]",
+    scent: "[Scent, e.g. Vanilla & White Musk]",
     price: 0,
     oldPrice: 0,
     size: "[Size] ml",
@@ -30,7 +33,7 @@ window.PRODUCTS = [
       { qty: 3, price: 0, tag: "Best deal" }
     ],
     fr: {
-      name: "[Nom de la brume 1]",
+      name: "[Nom de la brume 1]", scent: "[Parfum, ex. Vanille & Musc blanc]",
       short: "[Une ou deux lignes sur le parfum : son odeur et ce qu'elle lui fait ressentir.]",
       notes: { top: "[Notes]", heart: "[Notes]", base: "[Notes]" }
     }
@@ -39,49 +42,54 @@ window.PRODUCTS = [
     id: "mist-2",
     cat: "mist",
     name: "[Mist name 2]",
+    scent: "[Scent, e.g. Vanilla & White Musk]",
     price: 0, oldPrice: 0, size: "[Size] ml", images: [],
     short: "[Short description.]",
     notes: { top: "[Notes]", heart: "[Notes]", base: "[Notes]" },
     bundles: [{ qty: 1, price: 0 }, { qty: 2, price: 0, tag: "Most loved" }, { qty: 3, price: 0, tag: "Best deal" }],
-    fr: { name: "[Nom de la brume 2]", short: "[Description courte.]", notes: { top: "[Notes]", heart: "[Notes]", base: "[Notes]" } }
+    fr: { name: "[Nom de la brume 2]", scent: "[Parfum, ex. Vanille & Musc blanc]", short: "[Description courte.]", notes: { top: "[Notes]", heart: "[Notes]", base: "[Notes]" } }
   },
   {
     id: "mist-3",
     cat: "mist",
     name: "[Mist name 3]",
+    scent: "[Scent, e.g. Vanilla & White Musk]",
     price: 0, oldPrice: 0, size: "[Size] ml", images: [],
     short: "[Short description.]",
     notes: { top: "[Notes]", heart: "[Notes]", base: "[Notes]" },
     bundles: [{ qty: 1, price: 0 }, { qty: 2, price: 0, tag: "Most loved" }, { qty: 3, price: 0, tag: "Best deal" }],
-    fr: { name: "[Nom de la brume 3]", short: "[Description courte.]", notes: { top: "[Notes]", heart: "[Notes]", base: "[Notes]" } }
+    fr: { name: "[Nom de la brume 3]", scent: "[Parfum, ex. Vanille & Musc blanc]", short: "[Description courte.]", notes: { top: "[Notes]", heart: "[Notes]", base: "[Notes]" } }
   },
   {
     id: "care-1",
     cat: "care",
     name: "[Scrub name 1]",
+    scent: "[Scent, e.g. Vanilla & White Musk]",
     price: 0, oldPrice: 0, size: "[Size] g", images: [],
     bestSeller: true,
     short: "[Short description.]",
     bundles: [{ qty: 1, price: 0 }, { qty: 2, price: 0, tag: "Most loved" }, { qty: 3, price: 0, tag: "Best deal" }],
-    fr: { name: "[Nom du gommage 1]", short: "[Description courte.]" }
+    fr: { name: "[Nom du gommage 1]", scent: "[Parfum, ex. Vanille & Musc blanc]", short: "[Description courte.]" }
   },
   {
     id: "care-2",
     cat: "care",
     name: "[Body care 2]",
+    scent: "[Scent, e.g. Vanilla & White Musk]",
     price: 0, oldPrice: 0, size: "[Size] g", images: [],
     short: "[Short description.]",
     bundles: [{ qty: 1, price: 0 }, { qty: 2, price: 0, tag: "Most loved" }],
-    fr: { name: "[Soin du corps 2]", short: "[Description courte.]" }
+    fr: { name: "[Soin du corps 2]", scent: "[Parfum, ex. Vanille & Musc blanc]", short: "[Description courte.]" }
   },
   {
     id: "care-3",
     cat: "care",
     name: "[Body care 3]",
+    scent: "[Scent, e.g. Vanilla & White Musk]",
     price: 0, oldPrice: 0, size: "[Size] g", images: [],
     short: "[Short description.]",
     bundles: [{ qty: 1, price: 0 }, { qty: 2, price: 0, tag: "Most loved" }],
-    fr: { name: "[Soin du corps 3]", short: "[Description courte.]" }
+    fr: { name: "[Soin du corps 3]", scent: "[Parfum, ex. Vanille & Musc blanc]", short: "[Description courte.]" }
   },
   {
     id: "pack-1",
